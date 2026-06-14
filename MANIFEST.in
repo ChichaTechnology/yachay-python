@@ -1,0 +1,10 @@
+include README.md
+include LICENSE
+include pyproject.toml
+include yachay/py.typed
+prune tests
+prune dist
+global-exclude __pycache__
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
