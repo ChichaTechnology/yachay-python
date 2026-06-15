@@ -275,8 +275,12 @@ class CLIApiClient:
         the signed-URL credentials embedded in the URL itself).
         Streams the file to avoid loading large datasets into memory.
         """
-        # Use a plain httpx client without auth for the GCS PUT
-        with httpx.Client(timeout=300.0) as gcs_client:
+        # Use a plain httpx client without auth for the GCS PUT.
+        # write=None: large datasets can exceed a flat 300s on slow uplinks;
+        # keep connect/read bounded but let the streaming write run to completion.
+        with httpx.Client(
+            timeout=httpx.Timeout(connect=30.0, read=60.0, write=None, pool=10.0)
+        ) as gcs_client:
             with file_path.open("rb") as fh:
                 r = gcs_client.put(
                     upload_url,
@@ -429,7 +433,10 @@ class CLIApiClient:
         Streams the file to avoid loading large datasets into memory.
         Content-Type must match what the backend signed: application/x-ndjson.
         """
-        with httpx.Client(timeout=300.0) as gcs_client:
+        # write=None: large datasets can exceed a flat 300s on slow uplinks.
+        with httpx.Client(
+            timeout=httpx.Timeout(connect=30.0, read=60.0, write=None, pool=10.0)
+        ) as gcs_client:
             with file_path.open("rb") as fh:
                 r = gcs_client.put(
                     upload_url,

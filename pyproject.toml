@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yachay"
-version = "0.1.3"
+version = "0.1.4"
 description = "Python SDK for Yachay — Condor Models inference API (OpenAI-compatible)"
 readme = "README.md"
 license = { text = "MIT" }
@@ -36,8 +36,8 @@ dependencies = [
 [project.urls]
 Homepage = "https://yachaymodels.com"
 Documentation = "https://yachaymodels.com/docs"
-Source = "https://github.com/chichatechnology/yachay-python"
-"Bug Tracker" = "https://github.com/chichatechnology/yachay-python/issues"
+Source = "https://github.com/ChichaTechnology/yachay-python"
+"Bug Tracker" = "https://github.com/ChichaTechnology/yachay-python/issues"
 
 [project.scripts]
 yachay = "yachay.cli.__main__:main"

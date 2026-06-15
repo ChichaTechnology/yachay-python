@@ -17,7 +17,7 @@ from ._client import Client
 from ._exceptions import APIError, AuthError, RateLimitError, YachayError
 from ._models import ChatCompletion, Choice, Message, Model, ModelList, Usage
 
-__version__ = "0.1.3"
+__version__ = "0.1.4"
 
 __all__ = [
     # Client

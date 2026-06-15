@@ -37,7 +37,7 @@ def cmd_infer_playground(
     system_prompt: Optional[str] = None,
     max_tokens: int = 256,
     temperature: float = 0.7,
-    compare_base: bool = True,
+    compare_base: bool = False,
     json_output: bool = False,
 ) -> None:
     """Run a prompt through the inference playground.

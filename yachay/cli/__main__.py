@@ -160,8 +160,11 @@ def _get_client() -> CLIApiClient:
         auth_header, auth_type = resolve_auth(explicit_api_key=_state.api_key)
     except SessionExpiredError as exc:
         _handle_auth_exit(str(exc), "SessionExpiredError")
+        raise typer.Exit(code=1)  # defensive: _handle_auth_exit always raises, but
+        # this keeps auth_header/auth_type provably bound below (and satisfies type checkers)
     except RuntimeError as exc:
         _handle_auth_exit(str(exc), "RuntimeError")
+        raise typer.Exit(code=1)
 
     # Stash the auth type so _handle_api_error can give a helpful hint
     # when an API-key credential hits a Firebase-only endpoint (401).
